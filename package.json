@@ -64,6 +64,7 @@
 		"check": "pnpm check:svelte && pnpm check:node",
 		"check:svelte": "svelte-check --tsconfig ./tsconfig.app.json",
 		"check:node": "tsc -p tsconfig.node.json",
+		"check:ssr": "node scripts/check-ssr.js",
 		"lint": "pnpm lint:code && pnpm lint:format",
 		"lint:code": "eslint .",
 		"lint:format": "prettier --check .",
@@ -71,7 +72,7 @@
 		"test": "vitest run --config vite.test.config.ts",
 		"test:watch": "vitest --config vite.test.config.ts",
 		"validate": "pnpm check && pnpm lint",
-		"prepublishOnly": "pnpm build",
+		"prepublishOnly": "pnpm build && pnpm check:ssr",
 		"release": "release-it",
 		"release:dry": "release-it --dry-run"
 	},

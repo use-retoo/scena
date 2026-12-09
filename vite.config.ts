@@ -14,6 +14,8 @@ import terser from '@rollup/plugin-terser';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vitest/config';
 
+import type { Plugin } from 'vite';
+
 /** Library version from package.json */
 const { version, name } = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
@@ -25,6 +27,24 @@ const INPUT_FILE = './src/main.ts';
 
 /** Output directory for built files */
 const OUTPUT_DIR = './dist';
+
+/**
+ * Guards Svelte 5.60+'s top-level `init_operations()` call so the pre-bundled
+ * library can be imported in SSR/Node environments where `window` is undefined.
+ */
+function ssrSafeSvelteInit(): Plugin {
+	return {
+		name: 'ssr-safe-svelte-init',
+		transform(code, id) {
+			if (/svelte[/\\]src[/\\]internal[/\\]init-operations\.js$/.test(id)) {
+				return code.replace(
+					'init_operations();',
+					'if (typeof window !== "undefined") init_operations();'
+				);
+			}
+		}
+	};
+}
 
 /**
  * Vite configuration
@@ -42,7 +62,7 @@ export default defineConfig({
 	/**
 	 * Vite plugins
 	 */
-	plugins: [svelte()],
+	plugins: [svelte(), ssrSafeSvelteInit()],
 
 	/**
 	 * Module resolution configuration
