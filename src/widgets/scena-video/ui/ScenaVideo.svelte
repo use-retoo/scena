@@ -6,6 +6,7 @@
 	import { formatComponentStyles } from '@/shared/utils';
 
 	import { useVideoController } from '../model';
+	import { isMediaReady } from '../model/utils';
 
 	import type { ScenaVideoElements, ScenaVideoProps, ScenaVideoSnippets } from '../model';
 
@@ -35,6 +36,10 @@
 
 	let mediaElement: HTMLVideoElement | null = $state(null);
 
+	let isMounted = false;
+
+	let loadedSrc: string | undefined;
+
 	export const controller = useVideoController({
 		getVideoElement: () => mediaElement,
 		eventEmitter
@@ -50,20 +55,60 @@
 
 	const mediaStyles = $derived(formatComponentStyles(customStyles?.video));
 
-	onMount(() => {
-		if (mediaElement) {
-			mediaElement.currentTime = startTime;
-			mediaElement.volume = volume;
-			mediaElement.muted = muted;
-		}
-	});
-
 	export function getElements(): ScenaVideoElements {
 		return {
 			root: rootElement,
 			video: mediaElement
 		};
 	}
+
+	function applyInitialMediaState(video: HTMLVideoElement): void {
+		video.currentTime = startTime;
+		video.volume = volume;
+		video.muted = muted;
+
+		if (isMediaReady(video, autoplay)) {
+			controller.markReady();
+		}
+	}
+
+	function reloadVideo(video: HTMLVideoElement): void {
+		controller.resetReady();
+		video.load();
+		video.currentTime = startTime;
+	}
+
+	function syncVolume(): void {
+		if (!mediaElement) return;
+
+		mediaElement.volume = volume;
+	}
+
+	function handleSourceChange(): void {
+		if (!isMounted || !mediaElement || src === loadedSrc) return;
+
+		loadedSrc = src;
+		reloadVideo(mediaElement);
+	}
+
+	$effect(() => {
+		void volume;
+		syncVolume();
+	});
+
+	$effect(() => {
+		void src;
+		handleSourceChange();
+	});
+
+	onMount(() => {
+		loadedSrc = src;
+		isMounted = true;
+
+		if (mediaElement) {
+			applyInitialMediaState(mediaElement);
+		}
+	});
 </script>
 
 <div {id} bind:this={rootElement} class={rootClasses} style={rootStyles}>
@@ -80,6 +125,7 @@
 		{playsinline}
 		{crossorigin}
 		onloadedmetadata={controller.handleLoadedMetadata}
+		onloadeddata={controller.handleLoadedData}
 		onplay={controller.handlePlay}
 		onpause={controller.handlePause}
 		onseeking={controller.handleSeeking}

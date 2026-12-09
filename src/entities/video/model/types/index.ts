@@ -18,6 +18,8 @@ export interface ScenaVideoData {
 	buffer: number;
 	/** Raw `TimeRanges` from the video element. */
 	buffered: TimeRanges | null;
+	/** Whether the video has enough data to display its first frame (or settled on error). */
+	isReady: boolean;
 	/** Whether the video is currently buffering. */
 	isBuffering: boolean;
 	/** Whether a seek operation is in progress. */
@@ -49,6 +51,7 @@ export interface ScenaVideoMethods {
 /** Event handler callbacks bound to native `<video>` element events. */
 export interface ScenaVideoCallbacks {
 	handleLoadedMetadata: (event: Event) => void;
+	handleLoadedData: (event: Event) => void;
 	handlePlay: (event: Event) => void;
 	handlePause: (event: Event) => void;
 	handleSeeking: (event: Event) => void;

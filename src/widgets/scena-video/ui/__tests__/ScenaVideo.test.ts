@@ -125,4 +125,49 @@ describe('ScenaVideo', () => {
 			expect(container.querySelector('video')).not.toHaveAttribute('controls');
 		});
 	});
+
+	describe('reactivity', () => {
+		it('reloads video and resets readiness when src changes', async () => {
+			const { container, component, rerender } = render(ScenaVideo, {
+				props: { src: 'https://example.com/first.mp4', startTime: 3 }
+			});
+
+			const video = container.querySelector('video');
+
+			expect(video).not.toBeNull();
+
+			if (!video) return;
+
+			const loadSpy = vi.spyOn(video, 'load').mockImplementation(() => {});
+
+			component.controller.markReady();
+			expect(component.controller.isReady).toBe(true);
+
+			await rerender({ src: 'https://example.com/second.mp4', startTime: 3 });
+
+			expect(loadSpy).toHaveBeenCalledOnce();
+			expect(component.controller.isReady).toBe(false);
+			expect(video.currentTime).toBe(3);
+		});
+
+		it('syncs volume and muted props reactively on rerender', async () => {
+			const { container, rerender } = render(ScenaVideo, {
+				props: { volume: 0.8, muted: true }
+			});
+
+			const video = container.querySelector('video');
+
+			expect(video).not.toBeNull();
+
+			if (!video) return;
+
+			expect(video.volume).toBe(0.8);
+			expect(video.muted).toBe(true);
+
+			await rerender({ volume: 0.4, muted: false });
+
+			expect(video.volume).toBe(0.4);
+			expect(video.muted).toBe(false);
+		});
+	});
 });

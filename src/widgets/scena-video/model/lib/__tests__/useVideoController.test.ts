@@ -266,6 +266,65 @@ describe('useVideoController', () => {
 
 			expect(controller.isBuffering).toBe(false);
 		});
+
+		it('should start with isReady as false', () => {
+			const { controller } = createController();
+
+			expect(controller.isReady).toBe(false);
+		});
+
+		it('should set isReady to true on handleLoadedData', () => {
+			const { controller } = createController();
+
+			controller.handleLoadedData(new Event('loadeddata'));
+
+			expect(controller.isReady).toBe(true);
+		});
+
+		it('should set isReady to true on handleCanPlay', () => {
+			const { controller } = createController();
+
+			controller.handleCanPlay(new Event('canplay'));
+
+			expect(controller.isReady).toBe(true);
+		});
+
+		it('should set isReady to true on handleError so widget is not stuck hidden', () => {
+			const { controller } = createController();
+
+			controller.handleError(new Event('error'));
+
+			expect(controller.isReady).toBe(true);
+		});
+
+		it('should set isReady on handleLoadedMetadata when autoplay is false', () => {
+			const { controller, video } = createController();
+
+			video.autoplay = false;
+			controller.handleLoadedMetadata(new Event('loadedmetadata'));
+
+			expect(controller.isReady).toBe(true);
+		});
+
+		it('should keep isReady false on handleLoadedMetadata when autoplay is true and no frame is decoded', () => {
+			const { controller, video } = createController();
+
+			video.autoplay = true;
+			Object.defineProperty(video, 'readyState', { value: 1, configurable: true });
+			controller.handleLoadedMetadata(new Event('loadedmetadata'));
+
+			expect(controller.isReady).toBe(false);
+		});
+
+		it('should toggle isReady via markReady and resetReady', () => {
+			const { controller } = createController();
+
+			controller.markReady();
+			expect(controller.isReady).toBe(true);
+
+			controller.resetReady();
+			expect(controller.isReady).toBe(false);
+		});
 	});
 
 	describe('event emissions', () => {
@@ -388,6 +447,42 @@ describe('useVideoController', () => {
 
 			expect(controller.isSeeking).toBe(false);
 			expect(video.play).toHaveBeenCalledOnce();
+		});
+
+		it('should cancel progress animation frame on handlePause when not seeking', () => {
+			const { controller } = createController();
+
+			controller.handlePlay(new Event('play'));
+			expect(controller.progressAnimationFrameId).toBe(1);
+
+			controller.handlePause(new Event('pause'));
+
+			expect(cancelAnimationFrame).toHaveBeenCalledWith(1);
+			expect(controller.progressAnimationFrameId).toBeNull();
+		});
+
+		it('should keep progress animation frame running on handlePause while seeking', () => {
+			const { controller } = createController();
+
+			controller.handleSeekStart(new Event('seekstart'), ScenaVideoState.PLAYING);
+			vi.mocked(cancelAnimationFrame).mockClear();
+
+			controller.handlePause(new Event('pause'));
+
+			expect(cancelAnimationFrame).not.toHaveBeenCalled();
+			expect(controller.progressAnimationFrameId).toBe(1);
+		});
+
+		it('should cancel previous animation frame when handlePlay is called repeatedly', () => {
+			const { controller } = createController();
+
+			vi.mocked(requestAnimationFrame).mockReturnValueOnce(10).mockReturnValueOnce(20);
+
+			controller.handlePlay(new Event('play'));
+			controller.handlePlay(new Event('play'));
+
+			expect(cancelAnimationFrame).toHaveBeenCalledWith(10);
+			expect(controller.progressAnimationFrameId).toBe(20);
 		});
 	});
 });

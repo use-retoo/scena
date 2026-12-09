@@ -28,20 +28,26 @@ beforeEach(() => {
 
 describe('ScenaVideoControls', () => {
 	describe('rendering', () => {
-		it('does not render when isSeeking is true', () => {
+		it('applies hidden class and aria-hidden when isSeeking is true', () => {
 			vi.mocked(getScenaVideoContext).mockReturnValue(
 				mockVideoContext(ScenaVideoState.PLAYING, true)
 			);
 
 			const { container } = render(ScenaVideoControls);
+			const root = container.querySelector('.rs-video-controls');
 
-			expect(container.querySelector('.rs-video-controls')).not.toBeInTheDocument();
+			expect(root).toBeInTheDocument();
+			expect(root).toHaveClass('rs-video-controls--hidden');
+			expect(root).toHaveAttribute('aria-hidden', 'true');
 		});
 
-		it('renders when isSeeking is false', () => {
+		it('renders visible without hidden class when isSeeking is false', () => {
 			const { container } = render(ScenaVideoControls);
+			const root = container.querySelector('.rs-video-controls');
 
-			expect(container.querySelector('.rs-video-controls')).toBeInTheDocument();
+			expect(root).toBeInTheDocument();
+			expect(root).not.toHaveClass('rs-video-controls--hidden');
+			expect(root).not.toHaveAttribute('aria-hidden');
 		});
 
 		it('has rs-video-controls base class', () => {
