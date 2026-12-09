@@ -1,5 +1,16 @@
 # Changelog
 
+# [0.5.0](https://github.com/use-retoo/scena/compare/v0.4.1...v0.5.0) (2026-12-09)
+
+### Bug Fixes
+
+* **playground:** pass explicit svelte config file in dev ([c514c14](https://github.com/use-retoo/scena/commit/c514c14c0c2bab62a9494536488d214c0fc0b1eb))
+* **video:** gate ready reveal on first frame, fix rAF, smooth controls ([343a757](https://github.com/use-retoo/scena/commit/343a75766a029a1966da659bd1f4226f95364f17))
+
+### Features
+
+* **motion:** support prefers-reduced-motion and animation CSS tokens ([77c248b](https://github.com/use-retoo/scena/commit/77c248b6bd235b628ec28493bf5b5fbc0a25ba3e))
+
 ## [0.4.1](https://github.com/use-retoo/scena/compare/v0.4.0...v0.4.1) (2026-06-22)
 
 # [0.4.0](https://github.com/use-retoo/scena/compare/v0.3.0...v0.4.0) (2026-06-09)
