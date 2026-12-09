@@ -38,7 +38,7 @@ Closes #
 
 ## Checklist
 
-- [ ] `npm run validate` passes locally (lint + typecheck)
-- [ ] `npm test` passes
+- [ ] `pnpm validate` passes locally (lint + typecheck)
+- [ ] `pnpm test` passes
 - [ ] Commit messages follow Conventional Commits
 - [ ] No unrelated refactors mixed in

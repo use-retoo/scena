@@ -1,14 +1,14 @@
 commit-msg:
   commands:
     commitlint:
-      run: npx commitlint --edit {1}
+      run: pnpm exec commitlint --edit {1}
 
 pre-commit:
   parallel: true
   commands:
     lint:
-      run: npm run lint
+      run: pnpm lint
     check:
-      run: npm run check
+      run: pnpm check
     test:
-      run: npm run test
+      run: pnpm test

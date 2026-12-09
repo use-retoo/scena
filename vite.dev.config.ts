@@ -12,7 +12,11 @@ export default defineConfig({
 		__NAME__: JSON.stringify(name)
 	},
 
-	plugins: [svelte()],
+	plugins: [
+		svelte({
+			configFile: fileURLToPath(new URL('./svelte.config.js', import.meta.url))
+		})
+	],
 
 	root: './playground',
 
