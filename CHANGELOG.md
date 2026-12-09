@@ -1,5 +1,15 @@
 # Changelog
 
+# [0.6.0](https://github.com/use-retoo/scena/compare/v0.5.0...v0.6.0) (2026-12-09)
+
+### Bug Fixes
+
+* **build:** guard Svelte init_operations for SSR imports ([5238ac9](https://github.com/use-retoo/scena/commit/5238ac9741831f83a8372f3c9b2c2a94c8c31fa3))
+
+### Features
+
+* **custom-element:** make element registration and lookup SSR-safe ([95cadec](https://github.com/use-retoo/scena/commit/95cadec22ff2e639774ea6fda589f5da79a64d94))
+
 # [0.5.0](https://github.com/use-retoo/scena/compare/v0.4.1...v0.5.0) (2026-12-09)
 
 ### Bug Fixes
