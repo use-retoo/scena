@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { mount as _mount, unmount as _unmount } from 'svelte';
-import { beforeEach, expect, describe, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, describe, it, vi } from 'vitest';
 
 import { ScenaEvent, useEventEmitter } from '@/entities/event';
 
@@ -53,6 +53,10 @@ function setupMount(mockComponent = createMockComponent()) {
 describe('useScena', () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+	});
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
 	});
 
 	describe('basic functionality', () => {
@@ -244,6 +248,110 @@ describe('useScena', () => {
 			};
 
 			await expect(scena.unmount(instance)).resolves.not.toThrow();
+		});
+
+		it('should only unmount once when unmount is called multiple times', async () => {
+			setupMount();
+
+			const scena = useScena();
+
+			const instance = await scena.mount({ video: { src: '' } });
+
+			await scena.unmount(instance);
+			await scena.unmount(instance);
+
+			expect(_unmount).toHaveBeenCalledOnce();
+		});
+
+		it('should ignore duplicate close-button unmount requests while exit animation is running', async () => {
+			const mockComponent = createMockComponent();
+			const containerRoot = document.createElement('div');
+			let resolveAnimation: (() => void) | undefined;
+			let unmountProp: (() => void) | undefined;
+
+			containerRoot.getAnimations = vi.fn(() => [
+				{
+					finished: new Promise<void>((resolve) => {
+						resolveAnimation = resolve;
+					})
+				} as unknown as Animation
+			]);
+
+			mockComponent.api.components = {
+				container: {
+					getElements: () => ({ root: containerRoot })
+				}
+			};
+
+			vi.stubGlobal(
+				'requestAnimationFrame',
+				vi.fn((cb: FrameRequestCallback) => {
+					cb(0);
+					return 0;
+				})
+			);
+
+			vi.mocked(_mount).mockImplementation((_comp, options: Record<string, unknown>) => {
+				const props = options.props as Record<string, () => void>;
+
+				unmountProp = props.unmount;
+				Promise.resolve().then(() => props.mount());
+
+				return mockComponent;
+			});
+
+			const scena = useScena();
+
+			await scena.mount({ video: { src: '' } });
+
+			unmountProp?.();
+			unmountProp?.();
+
+			await Promise.resolve();
+			expect(_unmount).not.toHaveBeenCalled();
+
+			resolveAnimation?.();
+			await new Promise((resolve) => setTimeout(resolve, 0));
+
+			expect(_unmount).toHaveBeenCalledOnce();
+		});
+
+		it('should skip exit animation and unmount immediately when prefers-reduced-motion is active', async () => {
+			const mockComponent = createMockComponent();
+			const containerRoot = document.createElement('div');
+			const getAnimationsSpy = vi.fn(() => []);
+			let unmountProp: (() => void) | undefined;
+
+			containerRoot.getAnimations = getAnimationsSpy;
+			mockComponent.api.components = {
+				container: {
+					getElements: () => ({ root: containerRoot })
+				}
+			};
+
+			vi.stubGlobal(
+				'matchMedia',
+				vi.fn(() => ({ matches: true }))
+			);
+
+			vi.mocked(_mount).mockImplementation((_comp, options: Record<string, unknown>) => {
+				const props = options.props as Record<string, () => void>;
+
+				unmountProp = props.unmount;
+				Promise.resolve().then(() => props.mount());
+
+				return mockComponent;
+			});
+
+			const scena = useScena();
+
+			await scena.mount({ video: { src: '' } });
+
+			unmountProp?.();
+			await new Promise((resolve) => setTimeout(resolve, 0));
+
+			expect(getAnimationsSpy).not.toHaveBeenCalled();
+			expect(_unmount).toHaveBeenCalledOnce();
 		});
 	});
 

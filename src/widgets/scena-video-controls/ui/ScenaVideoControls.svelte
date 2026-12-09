@@ -22,8 +22,6 @@
 
 	const scenaVideoContext = getScenaVideoContext();
 
-	const isShownControls = $derived(!scenaVideoContext.isSeeking);
-
 	let rootElement: HTMLDivElement | null = $state(null);
 
 	let pauseButtonElement: ScenaButton | null = $state(null);
@@ -34,7 +32,15 @@
 
 	let playIconElement: ScenaIcon | null = $state(null);
 
-	const rootClasses = $derived(['rs-video-controls', customClasses?.root]);
+	const isHidden = $derived(scenaVideoContext.isSeeking);
+
+	const ariaHidden = $derived(isHidden ? 'true' : undefined);
+
+	const rootClasses = $derived([
+		'rs-video-controls',
+		isHidden && 'rs-video-controls--hidden',
+		customClasses?.root
+	]);
 
 	const rootStyles = $derived(formatComponentStyles(customStyles?.root));
 
@@ -55,65 +61,70 @@
 	}
 </script>
 
-{#if isShownControls}
-	<div {id} bind:this={rootElement} class={rootClasses} style={rootStyles}>
-		<span role="status" aria-live="polite" aria-atomic="true" class="rs-sr-only">
-			{#if isShownPause}
-				Playing
-			{:else if isShownPlay}
-				Paused
-			{/if}
-		</span>
+<div
+	{id}
+	bind:this={rootElement}
+	class={rootClasses}
+	style={rootStyles}
+	inert={isHidden}
+	aria-hidden={ariaHidden}
+>
+	<span role="status" aria-live="polite" aria-atomic="true" class="rs-sr-only">
 		{#if isShownPause}
-			{#if customHtml?.pause}
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html customHtml.pause}
-			{:else}
-				<ScenaButton
-					bind:this={pauseButtonElement}
-					{size}
-					shape={ScenaButtonShape.CIRCLE}
-					variant={ScenaButtonVariant.TEXT}
-					aria={aria.pause}
-					customClasses={{ root: 'rs-video-controls__pause' }}
-					onclick={scenaVideoContext.pause}
-				>
-					<ScenaIcon
-						bind:this={pauseIconElement}
-						{size}
-						viewBox="0 0 32 32"
-						customClasses={{ root: customClasses?.pause }}
-						customStyles={{ root: customStyles?.pause }}
-					>
-						<IconPause />
-					</ScenaIcon>
-				</ScenaButton>
-			{/if}
+			Playing
 		{:else if isShownPlay}
-			{#if customHtml?.play}
-				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-				{@html customHtml.play}
-			{:else}
-				<ScenaButton
-					bind:this={playButtonElement}
-					{size}
-					shape={ScenaButtonShape.CIRCLE}
-					variant={ScenaButtonVariant.TEXT}
-					aria={aria.play}
-					customClasses={{ root: 'rs-video-controls__play' }}
-					onclick={scenaVideoContext.play}
-				>
-					<ScenaIcon
-						bind:this={playIconElement}
-						{size}
-						viewBox="0 0 32 32"
-						customClasses={{ root: customClasses?.play }}
-						customStyles={{ root: customStyles?.play }}
-					>
-						<IconPlay />
-					</ScenaIcon>
-				</ScenaButton>
-			{/if}
+			Paused
 		{/if}
-	</div>
-{/if}
+	</span>
+	{#if isShownPause}
+		{#if customHtml?.pause}
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html customHtml.pause}
+		{:else}
+			<ScenaButton
+				bind:this={pauseButtonElement}
+				{size}
+				shape={ScenaButtonShape.CIRCLE}
+				variant={ScenaButtonVariant.TEXT}
+				aria={aria.pause}
+				customClasses={{ root: 'rs-video-controls__pause' }}
+				onclick={scenaVideoContext.pause}
+			>
+				<ScenaIcon
+					bind:this={pauseIconElement}
+					{size}
+					viewBox="0 0 32 32"
+					customClasses={{ root: customClasses?.pause }}
+					customStyles={{ root: customStyles?.pause }}
+				>
+					<IconPause />
+				</ScenaIcon>
+			</ScenaButton>
+		{/if}
+	{:else if isShownPlay}
+		{#if customHtml?.play}
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html customHtml.play}
+		{:else}
+			<ScenaButton
+				bind:this={playButtonElement}
+				{size}
+				shape={ScenaButtonShape.CIRCLE}
+				variant={ScenaButtonVariant.TEXT}
+				aria={aria.play}
+				customClasses={{ root: 'rs-video-controls__play' }}
+				onclick={scenaVideoContext.play}
+			>
+				<ScenaIcon
+					bind:this={playIconElement}
+					{size}
+					viewBox="0 0 32 32"
+					customClasses={{ root: customClasses?.play }}
+					customStyles={{ root: customStyles?.play }}
+				>
+					<IconPlay />
+				</ScenaIcon>
+			</ScenaButton>
+		{/if}
+	{/if}
+</div>

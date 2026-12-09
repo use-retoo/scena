@@ -52,8 +52,19 @@ export interface UseVideoControllerOptions {
 	eventEmitter: ScenaEventEmitter;
 }
 
+/** Lifecycle readiness helpers used internally by the video widget. */
+export interface ScenaVideoReadinessMethods {
+	/** Marks the video as ready to display (e.g. when already loaded from cache on mount). */
+	markReady: () => void;
+	/** Resets readiness state before loading a new video source. */
+	resetReady: () => void;
+}
+
 /** Return value of `useVideoController` — combines reactive data, methods, and callbacks. */
-export type UseVideoControllerReturns = ScenaVideoData & ScenaVideoMethods & ScenaVideoCallbacks;
+export type UseVideoControllerReturns = ScenaVideoData &
+	ScenaVideoMethods &
+	ScenaVideoCallbacks &
+	ScenaVideoReadinessMethods;
 
 /** DOM elements exposed by the video widget. */
 export interface ScenaVideoElements {

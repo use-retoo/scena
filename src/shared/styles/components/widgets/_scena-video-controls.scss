@@ -7,10 +7,20 @@
 	transition: var(--rs-video-controls-transition);
 	z-index: var(--rs-video-controls-z-index);
 
+	&--hidden {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
 	&__play,
 	&__pause {
 		&:hover {
 			transform: scale(var(--rs-video-controls-scale));
 		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
 	}
 }

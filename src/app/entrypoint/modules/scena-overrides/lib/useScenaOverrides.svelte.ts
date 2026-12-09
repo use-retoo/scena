@@ -1,13 +1,12 @@
 import { SvelteMap } from 'svelte/reactivity';
 
-import { OverrideLayer } from '@/shared/enums';
+import type { OverrideLayer } from '@/shared/enums';
 import { deepMerge } from '@/shared/utils';
+
+import { LAYER_ORDER } from '../constants';
 
 import type { ScenaConfig, UseScenaConfigReturns } from '../../../model/types';
 import type { UseScenaOverridesReturns } from '../types';
-
-/** Fixed merge order — layers are applied left-to-right on top of the base config. */
-const LAYER_ORDER = [OverrideLayer.RESPONSIVE, OverrideLayer.PREVIEW];
 
 /**
  * Manages runtime config overrides via named layers and a deep-merge strategy.
@@ -20,6 +19,8 @@ const LAYER_ORDER = [OverrideLayer.RESPONSIVE, OverrideLayer.PREVIEW];
  */
 export default function useScenaOverrides(config: UseScenaConfigReturns): UseScenaOverridesReturns {
 	const layers = new SvelteMap<OverrideLayer, () => Partial<ScenaConfig>>();
+
+	const resolved = $derived(resolve());
 
 	function set(layer: OverrideLayer, value: (() => Partial<ScenaConfig>) | null) {
 		if (value === null) {
@@ -42,8 +43,6 @@ export default function useScenaOverrides(config: UseScenaConfigReturns): UseSce
 
 		return result;
 	}
-
-	const resolved = $derived(resolve());
 
 	return {
 		get resolved() {

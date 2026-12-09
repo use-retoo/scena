@@ -1,7 +1,7 @@
 import { mount as _mount, unmount as _unmount } from 'svelte';
 
 import { ScenaEvent, useEventEmitter } from '@/entities/event';
-import { assertBrowser } from '@/shared/utils/environment';
+import { assertBrowser, prefersReducedMotion, waitForAnimations } from '@/shared/utils';
 
 import { Scena } from '../..';
 import {
@@ -31,6 +31,8 @@ import type { UseScenaReturns, ScenaConfig, ScenaInstance, ScenaTarget } from '.
  */
 export default function useScena(): UseScenaReturns {
 	const cleanups = new WeakMap<ScenaInstance, () => void>();
+	const unmountingMap = new WeakSet<ScenaInstance>();
+	const unmountedMap = new WeakSet<ScenaInstance>();
 
 	/**
 	 * Mounts the scena widget into a target DOM element.
@@ -147,10 +149,16 @@ export default function useScena(): UseScenaReturns {
 						const scena = component as Scena;
 
 						promise.then((instance) => {
-							/** Skip animation if explicitly disabled. */
-							const isAnimated = config.getConfig().visibility?.isAnimated ?? true;
+							if (unmountingMap.has(instance) || unmountedMap.has(instance)) {
+								return;
+							}
 
-							/** Skip animation if already hidden. */
+							unmountingMap.add(instance);
+
+							/** Skip animation if explicitly disabled, reduced motion is preferred, or already hidden. */
+							const isAnimated =
+								(config.getConfig().visibility?.isAnimated ?? true) && !prefersReducedMotion();
+
 							const isHidden = config.getConfig().visibility?.isHidden ?? false;
 
 							if (!isAnimated || isHidden) {
@@ -167,26 +175,8 @@ export default function useScena(): UseScenaReturns {
 
 							visibility.api.hide();
 
-							/**
-							 * Waits for the browser to apply styles and start the hide animation.
-							 *
-							 * After {@link visibility.api.hide} is called, the browser has not yet
-							 * recalculated styles in the current microtask. Deferring to the next
-							 * animation frame ensures {@link Element.getAnimations} returns the
-							 * active CSS animations triggered by the visibility change.
-							 *
-							 * Once all animations settle, the instance is safely unmounted.
-							 */
-							requestAnimationFrame(() => {
-								const animations = containerRoot.getAnimations();
-
-								if (animations.length > 0) {
-									Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-										void unmount(instance);
-									});
-								} else {
-									void unmount(instance);
-								}
+							void waitForAnimations(containerRoot).then(() => {
+								void unmount(instance);
 							});
 						});
 					},
@@ -205,6 +195,12 @@ export default function useScena(): UseScenaReturns {
 	 * @param instance - The instance handle returned by {@link mount}.
 	 */
 	async function unmount(instance: ScenaInstance) {
+		if (unmountedMap.has(instance)) {
+			return;
+		}
+
+		unmountedMap.add(instance);
+
 		cleanups.get(instance)?.();
 		cleanups.delete(instance);
 

@@ -59,4 +59,8 @@ $rs-close-button-sizes: (
 			--rs-icon-size-xxl: var(--rs-close-button-icon-size-xxl);
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }

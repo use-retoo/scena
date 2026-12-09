@@ -7,4 +7,41 @@
 	justify-content: center;
 	width: 100%;
 	height: 100%;
+	pointer-events: none;
+
+	> * {
+		opacity: 0;
+		animation: rs-loader-fade-in var(--rs-video-loader-fade-duration) ease
+			var(--rs-video-loader-fade-delay) forwards;
+	}
+
+	> .rs-loader {
+		animation:
+			spinner var(--rs-video-loader-animation),
+			rs-loader-fade-in var(--rs-video-loader-fade-duration) ease var(--rs-video-loader-fade-delay)
+				forwards;
+	}
+}
+
+@keyframes rs-loader-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rs-video-loader {
+		> * {
+			opacity: 1;
+			animation: none;
+		}
+
+		> .rs-loader {
+			opacity: 1;
+			animation: spinner var(--rs-video-loader-animation);
+		}
+	}
 }

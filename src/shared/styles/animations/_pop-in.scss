@@ -1,5 +1,6 @@
 .rs-pop-in {
-	animation: pop-in 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+	animation: pop-in var(--rs-container-animation-in-duration) var(--rs-container-animation-easing)
+		forwards;
 	transform-origin: center center;
 }
 
@@ -15,5 +16,11 @@
 	100% {
 		opacity: 1;
 		scale: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rs-pop-in {
+		animation: none;
 	}
 }

@@ -31,4 +31,8 @@
 			background: var(--rs-cta-button-background-pressed);
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }

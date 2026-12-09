@@ -3,6 +3,8 @@ import { onDestroy } from 'svelte';
 import { ScenaEvent } from '@/entities/event';
 import { type ScenaVideoEventOptions, ScenaVideoState } from '@/entities/video';
 
+import { isMediaReady } from '../utils';
+
 import type { UseVideoControllerOptions, UseVideoControllerReturns } from '../types';
 
 export default function useVideoController({
@@ -13,13 +15,15 @@ export default function useVideoController({
 	let currentTime = $state<number>(0);
 	let duration = $state<number>(0);
 	let progress = $state<number>(0);
-	let progressAnimationFrameId = $state<number | null>(null);
 	let volume = $state<number>(1);
 	let buffer = $state<number>(0);
 	let buffered = $state<TimeRanges | null>(null);
+	let isReady = $state<boolean>(false);
 	let isMuted = $state<boolean>(false);
 	let isSeeking = $state<boolean>(false);
 	let isBuffering = $state<boolean>(false);
+
+	let progressAnimationFrameId: number | null = null;
 
 	function getVideoElementSafe(): HTMLVideoElement {
 		const video = getVideoElement();
@@ -58,6 +62,22 @@ export default function useVideoController({
 		}
 
 		isSeeking = value;
+	}
+
+	function markReady(): void {
+		if (isReady) {
+			return;
+		}
+
+		isReady = true;
+	}
+
+	function resetReady(): void {
+		if (!isReady) {
+			return;
+		}
+
+		isReady = false;
 	}
 
 	async function play(): Promise<void> {
@@ -111,6 +131,11 @@ export default function useVideoController({
 		video.volume = Math.max(0, Math.min(1, value));
 	}
 
+	function startProgressAnimation(): void {
+		stopProgressAnimation();
+		progressAnimationFrameId = requestAnimationFrame(progressRequestAnimation);
+	}
+
 	function stopProgressAnimation(): void {
 		if (progressAnimationFrameId !== null) {
 			cancelAnimationFrame(progressAnimationFrameId);
@@ -118,7 +143,7 @@ export default function useVideoController({
 		}
 	}
 
-	function progressRequestAnimation() {
+	function progressRequestAnimation(): void {
 		const video = getVideoElement();
 
 		if (video) {
@@ -145,12 +170,20 @@ export default function useVideoController({
 			duration = isFinite(video.duration) ? video.duration : 0;
 			volume = video.volume;
 			isMuted = video.muted;
+
+			if (!video.autoplay || isMediaReady(video)) {
+				markReady();
+			}
 		}
 
 		eventEmitter.emit<ScenaVideoEventOptions>(ScenaEvent.ON_VIDEO_READY, {
 			state,
 			event
 		});
+	}
+
+	function handleLoadedData(): void {
+		markReady();
 	}
 
 	function handlePlay(event: Event): void {
@@ -163,10 +196,14 @@ export default function useVideoController({
 			event
 		});
 
-		progressAnimationFrameId = requestAnimationFrame(progressRequestAnimation);
+		startProgressAnimation();
 	}
 
 	function handlePause(event: Event): void {
+		if (!isSeeking) {
+			stopProgressAnimation();
+		}
+
 		setState(ScenaVideoState.PAUSED, event);
 
 		eventEmitter.emit<ScenaVideoEventOptions>(ScenaEvent.ON_VIDEO_PAUSE, {
@@ -197,9 +234,7 @@ export default function useVideoController({
 		}
 
 		/** Start the rAF loop for smooth ~60fps progress updates while dragging. */
-		if (progressAnimationFrameId === null) {
-			progressAnimationFrameId = requestAnimationFrame(progressRequestAnimation);
-		}
+		startProgressAnimation();
 
 		eventEmitter.emit<ScenaVideoEventOptions>(ScenaEvent.ON_VIDEO_SEEK_START, {
 			state,
@@ -267,6 +302,7 @@ export default function useVideoController({
 	}
 
 	function handleCanPlay(event: Event): void {
+		markReady();
 		setBuffering(false);
 
 		const video = getVideoElement();
@@ -333,9 +369,10 @@ export default function useVideoController({
 		});
 	}
 
-	function handleError(event: Event) {
+	function handleError(event: Event): void {
 		stopProgressAnimation();
 
+		markReady();
 		setBuffering(false);
 		setState(ScenaVideoState.ERROR, event);
 
@@ -374,6 +411,9 @@ export default function useVideoController({
 		get buffered() {
 			return buffered;
 		},
+		get isReady() {
+			return isReady;
+		},
 		get isBuffering() {
 			return isBuffering;
 		},
@@ -391,7 +431,10 @@ export default function useVideoController({
 		unmute,
 		toggleMute,
 		setVolume,
+		markReady,
+		resetReady,
 		handleLoadedMetadata,
+		handleLoadedData,
 		handlePlay,
 		handlePause,
 		handleSeeking,

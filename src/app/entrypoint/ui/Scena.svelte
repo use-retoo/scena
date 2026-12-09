@@ -36,6 +36,10 @@
 
 	let scenaCtaButton: ScenaCtaButton | null = $state(null);
 
+	let isMounted = $state(false);
+
+	let hasBecomeReady = $state(false);
+
 	setScenaContext({
 		get eventEmitter() {
 			return eventEmitter;
@@ -50,16 +54,40 @@
 
 	const isShownOnReady = $derived(config.visibility?.isShownOnReady ?? false);
 
+	const isEffectiveHidden = $derived(isHidden || (isShownOnReady && !hasBecomeReady));
+
 	const containerAnimator = useAnimator({
 		getIsAnimated: () => isAnimated,
 		getIsShownOnReady: () => isShownOnReady,
-		getIsHidden: () => isHidden,
+		getIsHidden: () => isEffectiveHidden,
 		classNames: {
 			hidden: 'rs-container--hidden',
 			in: 'rs-pop-in',
 			out: 'rs-pop-out'
 		}
 	});
+
+	export const api: ScenaApi = {
+		get controller() {
+			return scenaVideo.controller;
+		},
+		get components() {
+			return {
+				container: scenaContainer,
+				video: scenaVideo,
+				videoContainer: scenaVideoContainer,
+				videoLoader: scenaVideoLoader,
+				videoProgress: scenaVideoProgress,
+				videoControls: scenaVideoControls,
+				videoVolume: scenaVideoVolume,
+				closeButton: scenaCloseButton,
+				ctaButton: scenaCtaButton
+			};
+		},
+		get events() {
+			return eventEmitter;
+		}
+	};
 
 	const size = $derived(config.size);
 
@@ -91,29 +119,18 @@
 
 	const rootClasses = $derived(['rs']);
 
-	export const api: ScenaApi = {
-		get controller() {
-			return scenaVideo.controller;
-		},
-		get components() {
-			return {
-				container: scenaContainer,
-				video: scenaVideo,
-				videoContainer: scenaVideoContainer,
-				videoLoader: scenaVideoLoader,
-				videoProgress: scenaVideoProgress,
-				videoControls: scenaVideoControls,
-				videoVolume: scenaVideoVolume,
-				closeButton: scenaCloseButton,
-				ctaButton: scenaCtaButton
-			};
-		},
-		get events() {
-			return eventEmitter;
+	function syncVideoReady(): void {
+		if (isMounted && scenaVideo?.controller.isReady) {
+			hasBecomeReady = true;
 		}
-	};
+	}
+
+	$effect.pre(() => {
+		syncVideoReady();
+	});
 
 	onMount(() => {
+		isMounted = true;
 		mount();
 	});
 

@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/svelte';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ScenaEventEmitter } from '@/entities/event';
 import { ComponentShape, ComponentSize } from '@/shared/enums';
@@ -29,6 +29,9 @@ function createProps(config: ScenaConfig = { video: { src: 'test.mp4' } }) {
 }
 
 describe('Scena', () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
 	describe('rendering', () => {
 		it('renders root div with rs class', () => {
 			const { container } = render(Scena, { props: createProps() });
@@ -155,7 +158,7 @@ describe('Scena', () => {
 			expect(container.querySelector('.rs-container')).toHaveClass('rs-container--hidden');
 		});
 
-		it('container has rs-pop-in class when isShownOnReady and isAnimated are true', () => {
+		it('container stays hidden until video is ready and pops in on loadeddata when isShownOnReady is true', async () => {
 			const { container } = render(Scena, {
 				props: createProps({
 					video: { src: 'test.mp4' },
@@ -163,10 +166,22 @@ describe('Scena', () => {
 				})
 			});
 
-			expect(container.querySelector('.rs-container')).toHaveClass('rs-pop-in');
+			const rootContainer = container.querySelector('.rs-container');
+			const video = container.querySelector('video');
+
+			expect(rootContainer).toHaveClass('rs-container--hidden');
+			expect(rootContainer).not.toHaveClass('rs-pop-in');
+			expect(video).not.toBeNull();
+
+			if (!video) return;
+
+			await fireEvent(video, new Event('loadeddata'));
+
+			expect(rootContainer).not.toHaveClass('rs-container--hidden');
+			expect(rootContainer).toHaveClass('rs-pop-in');
 		});
 
-		it('container does not have rs-pop-in when isAnimated is false', () => {
+		it('container does not have rs-pop-in when isAnimated is false', async () => {
 			const { container } = render(Scena, {
 				props: createProps({
 					video: { src: 'test.mp4' },
@@ -174,6 +189,40 @@ describe('Scena', () => {
 				})
 			});
 
+			const video = container.querySelector('video');
+
+			expect(video).not.toBeNull();
+
+			if (!video) return;
+
+			await fireEvent(video, new Event('loadeddata'));
+
+			expect(container.querySelector('.rs-container')).not.toHaveClass('rs-container--hidden');
+			expect(container.querySelector('.rs-container')).not.toHaveClass('rs-pop-in');
+		});
+
+		it('container reveals without rs-pop-in when prefers-reduced-motion is active', async () => {
+			vi.stubGlobal(
+				'matchMedia',
+				vi.fn(() => ({ matches: true }))
+			);
+
+			const { container } = render(Scena, {
+				props: createProps({
+					video: { src: 'test.mp4' },
+					visibility: { isShownOnReady: true, isAnimated: true }
+				})
+			});
+
+			const video = container.querySelector('video');
+
+			expect(video).not.toBeNull();
+
+			if (!video) return;
+
+			await fireEvent(video, new Event('loadeddata'));
+
+			expect(container.querySelector('.rs-container')).not.toHaveClass('rs-container--hidden');
 			expect(container.querySelector('.rs-container')).not.toHaveClass('rs-pop-in');
 		});
 	});

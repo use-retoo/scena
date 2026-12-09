@@ -29,18 +29,24 @@ beforeEach(() => {
 
 describe('ScenaVideoVolume', () => {
 	describe('rendering', () => {
-		it('does not render when isSeeking is true', () => {
+		it('applies hidden class and aria-hidden when isSeeking is true', () => {
 			vi.mocked(getScenaVideoContext).mockReturnValue(mockVideoContext(false, true));
 
 			const { container } = render(ScenaVideoVolume);
+			const root = container.querySelector('.rs-video-volume');
 
-			expect(container.querySelector('.rs-video-volume')).not.toBeInTheDocument();
+			expect(root).toBeInTheDocument();
+			expect(root).toHaveClass('rs-video-volume--hidden');
+			expect(root).toHaveAttribute('aria-hidden', 'true');
 		});
 
-		it('renders when isSeeking is false', () => {
+		it('renders visible without hidden class when isSeeking is false', () => {
 			const { container } = render(ScenaVideoVolume);
+			const root = container.querySelector('.rs-video-volume');
 
-			expect(container.querySelector('.rs-video-volume')).toBeInTheDocument();
+			expect(root).toBeInTheDocument();
+			expect(root).not.toHaveClass('rs-video-volume--hidden');
+			expect(root).not.toHaveAttribute('aria-hidden');
 		});
 
 		it('has rs-video-volume base class', () => {
