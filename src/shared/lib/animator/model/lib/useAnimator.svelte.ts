@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '@/shared/utils';
+
 import type { UseAnimatorProps, UseAnimatorReturns } from '../types';
 
 /**
@@ -5,6 +7,7 @@ import type { UseAnimatorProps, UseAnimatorReturns } from '../types';
  *
  * Tracks visibility transitions and derives the appropriate CSS class list
  * (`hidden`, `in`, `out`) based on the current and historical visibility state.
+ * Respects `prefers-reduced-motion: reduce` by disabling enter/exit animations.
  *
  * @param props - Reactive getters for hidden/animated state and CSS class name map.
  * @returns Reactive animation state and a derived CSS class list.
@@ -15,23 +18,15 @@ export default function useAnimator({
 	getIsShownOnReady,
 	classNames
 }: UseAnimatorProps): UseAnimatorReturns {
-	const isAnimated = $derived(getIsAnimated());
-
-	const isShownOnReady = $derived(getIsShownOnReady());
-
-	const isHidden = $derived(getIsHidden());
-
 	let hasBeenVisible = $state(false);
 
 	let hasBeenHidden = $state(false);
 
-	$effect.pre(() => {
-		if (isHidden) {
-			hasBeenHidden = true;
-		} else {
-			hasBeenVisible = true;
-		}
-	});
+	const isAnimated = $derived(getIsAnimated() && !prefersReducedMotion());
+
+	const isShownOnReady = $derived(getIsShownOnReady());
+
+	const isHidden = $derived(getIsHidden());
 
 	const hasShownAnimation = $derived(isAnimated && !isHidden && (hasBeenHidden || isShownOnReady));
 
@@ -42,6 +37,18 @@ export default function useAnimator({
 		hasShownAnimation && classNames.in,
 		hasHiddenAnimation && classNames.out
 	]);
+
+	function trackVisibilityHistory(): void {
+		if (isHidden) {
+			hasBeenHidden = true;
+		} else {
+			hasBeenVisible = true;
+		}
+	}
+
+	$effect.pre(() => {
+		trackVisibilityHistory();
+	});
 
 	return {
 		get isHidden() {

@@ -1,6 +1,12 @@
 .rs-pop-out {
-	animation: pop-out 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+	animation: pop-out var(--rs-container-animation-out-duration) var(--rs-container-animation-easing)
+		forwards;
 	transform-origin: center center;
+	pointer-events: none;
+
+	* {
+		pointer-events: none;
+	}
 }
 
 @keyframes pop-out {
@@ -15,5 +21,13 @@
 	100% {
 		opacity: 0;
 		scale: 0.9;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rs-pop-out {
+		animation: none;
+		opacity: 0;
+		visibility: hidden;
 	}
 }

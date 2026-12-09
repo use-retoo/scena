@@ -102,4 +102,8 @@ $rs-button-gaps: (
 			gap: $gap;
 		}
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }

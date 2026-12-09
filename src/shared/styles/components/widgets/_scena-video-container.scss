@@ -56,6 +56,10 @@ $rs-container-ratio: (
 	}
 
 	&--circle {
-		border-radius: 100%;
+		border-radius: 50%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
 	}
 }

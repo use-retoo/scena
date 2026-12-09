@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, describe, it, expect, vi } from 'vitest';
 
-import { useAnimator } from '../';
+import { runAnimator } from './useAnimator.harness.svelte';
+
+import type { AnimatorHarnessOptions } from './useAnimator.types';
 
 const CLASS_NAMES = {
 	hidden: 'hidden',
@@ -8,24 +11,31 @@ const CLASS_NAMES = {
 	out: 'out'
 };
 
-function createAnimator({
-	isHidden = false,
-	isAnimated = false,
-	isShownOnReady = false
-}: {
-	isHidden?: boolean;
-	isAnimated?: boolean;
-	isShownOnReady?: boolean;
-} = {}) {
-	return useAnimator({
-		getIsHidden: () => isHidden,
-		getIsAnimated: () => isAnimated,
-		getIsShownOnReady: () => isShownOnReady,
-		classNames: CLASS_NAMES
-	});
+const cleanups: Array<() => void> = [];
+
+function stubReducedMotion(matches: boolean): void {
+	vi.stubGlobal(
+		'matchMedia',
+		vi.fn(() => ({ matches }))
+	);
+}
+
+function createAnimator(options: Partial<AnimatorHarnessOptions> = {}) {
+	const harness = runAnimator({ classNames: CLASS_NAMES, ...options });
+
+	cleanups.push(harness.cleanup);
+
+	return harness.animator;
 }
 
 describe('useAnimator', () => {
+	afterEach(() => {
+		for (const cleanup of cleanups.splice(0)) {
+			cleanup();
+		}
+
+		vi.unstubAllGlobals();
+	});
 	describe('basic functionality', () => {
 		it('should return isHidden as boolean', () => {
 			const animator = createAnimator();
@@ -123,10 +133,10 @@ describe('useAnimator', () => {
 	describe('edge cases', () => {
 		it('should handle empty classNames without throwing', () => {
 			expect(() => {
-				useAnimator({
-					getIsHidden: () => true,
-					getIsAnimated: () => false,
-					getIsShownOnReady: () => false,
+				createAnimator({
+					isHidden: true,
+					isAnimated: false,
+					isShownOnReady: false,
 					classNames: {}
 				});
 			}).not.toThrow();
@@ -163,6 +173,67 @@ describe('useAnimator', () => {
 
 			expect(animatorA.isHidden).toBe(true);
 			expect(animatorB.isHidden).toBe(false);
+		});
+	});
+
+	describe('reactive transitions', () => {
+		it('should apply in class when transitioning from hidden to visible', () => {
+			const { animator, setHidden, cleanup } = runAnimator({
+				isHidden: true,
+				isAnimated: true,
+				classNames: CLASS_NAMES
+			});
+
+			expect(animator.classes).toContain(CLASS_NAMES.hidden);
+			expect(animator.classes).not.toContain(CLASS_NAMES.in);
+
+			setHidden(false);
+
+			expect(animator.hasShownAnimation).toBe(true);
+			expect(animator.classes).toContain(CLASS_NAMES.in);
+			expect(animator.classes).not.toContain(CLASS_NAMES.hidden);
+
+			cleanup();
+		});
+
+		it('should apply out class when transitioning from visible to hidden', () => {
+			const { animator, setHidden, cleanup } = runAnimator({
+				isHidden: false,
+				isAnimated: true,
+				classNames: CLASS_NAMES
+			});
+
+			setHidden(true);
+
+			expect(animator.hasHiddenAnimation).toBe(true);
+			expect(animator.classes).toContain(CLASS_NAMES.out);
+			expect(animator.classes).not.toContain(CLASS_NAMES.hidden);
+
+			cleanup();
+		});
+
+		it('should suppress enter and exit animations when prefers-reduced-motion is active', () => {
+			stubReducedMotion(true);
+
+			const { animator, setHidden, cleanup } = runAnimator({
+				isHidden: true,
+				isAnimated: true,
+				isShownOnReady: true,
+				classNames: CLASS_NAMES
+			});
+
+			setHidden(false);
+
+			expect(animator.hasShownAnimation).toBe(false);
+			expect(animator.classes).not.toContain(CLASS_NAMES.in);
+
+			setHidden(true);
+
+			expect(animator.hasHiddenAnimation).toBe(false);
+			expect(animator.classes).toContain(CLASS_NAMES.hidden);
+			expect(animator.classes).not.toContain(CLASS_NAMES.out);
+
+			cleanup();
 		});
 	});
 });
