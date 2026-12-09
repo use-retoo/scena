@@ -2,7 +2,7 @@
 
 > Configure or disable the loading indicator shown during video buffering.
 
-Video loader displays a spinner while the video is buffering or loading. It appears automatically when the video enters a waiting state and disappears once playback resumes — no manual control needed. Pass `false` to remove it if you prefer no loading indicator.
+Video loader displays a spinner while the video is buffering or loading. It appears automatically when the video enters a waiting state and disappears once playback resumes — no manual control needed. The overlay uses `pointer-events: none` so it never blocks controls, and fades in after a short `120ms` delay (`--rs-video-loader-fade-delay` / `--rs-video-loader-fade-duration`) to avoid flickering on brief stalls. Pass `false` to remove it if you prefer no loading indicator.
 
 ## Config
 

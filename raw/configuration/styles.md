@@ -83,6 +83,48 @@ Visual appearance is fully customizable through CSS custom properties defined on
   <tr>
     <td>
       <code>
+        --rs-container-animation-in-duration
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        0.5s
+      </code>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <code>
+        --rs-container-animation-out-duration
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        0.4s
+      </code>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <code>
+        --rs-container-animation-easing
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        cubic-bezier(0.25, 1, 0.5, 1)
+      </code>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <code>
         --rs-container-z-index
       </code>
     </td>
@@ -261,7 +303,7 @@ Visual appearance is fully customizable through CSS custom properties defined on
     
     <td>
       <code>
-        all 0.3s ease-in-out
+        height 0.3s ease-in-out, width 0.3s ease-in-out, border-radius 0.3s ease-in-out, box-shadow 0.3s ease-in-out
       </code>
     </td>
   </tr>
@@ -441,6 +483,34 @@ Visual appearance is fully customizable through CSS custom properties defined on
       </code>
     </td>
   </tr>
+  
+  <tr>
+    <td>
+      <code>
+        --rs-video-loader-fade-delay
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        0.12s
+      </code>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <code>
+        --rs-video-loader-fade-duration
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        0.18s
+      </code>
+    </td>
+  </tr>
 </tbody>
 </table>
 
@@ -557,7 +627,7 @@ Visual appearance is fully customizable through CSS custom properties defined on
     
     <td>
       <code>
-        all 0.3s ease
+        opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease
       </code>
     </td>
   </tr>
@@ -565,13 +635,13 @@ Visual appearance is fully customizable through CSS custom properties defined on
   <tr>
     <td>
       <code>
-        --rs-video-controls-transform
+        --rs-video-controls-scale
       </code>
     </td>
     
     <td>
       <code>
-        scale(1.1)
+        1.1
       </code>
     </td>
   </tr>
@@ -631,7 +701,7 @@ Visual appearance is fully customizable through CSS custom properties defined on
     
     <td>
       <code>
-        all 0.3s ease
+        opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease
       </code>
     </td>
   </tr>
@@ -639,13 +709,13 @@ Visual appearance is fully customizable through CSS custom properties defined on
   <tr>
     <td>
       <code>
-        --rs-video-volume-transform
+        --rs-video-volume-scale
       </code>
     </td>
     
     <td>
       <code>
-        scale(1.1)
+        1.1
       </code>
     </td>
   </tr>
@@ -761,7 +831,7 @@ Visual appearance is fully customizable through CSS custom properties defined on
     
     <td>
       <code>
-        all 0.3s ease
+        background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease
       </code>
     </td>
   </tr>
@@ -877,7 +947,7 @@ Visual appearance is fully customizable through CSS custom properties defined on
     
     <td>
       <code>
-        all 0.3s ease
+        background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease, width 0.3s ease-in-out, height 0.3s ease-in-out
       </code>
     </td>
   </tr>
@@ -1415,7 +1485,7 @@ Shared variables for button sizing across all button types.
     
     <td>
       <code>
-        all 0.3s ease
+        background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease
       </code>
     </td>
   </tr>
@@ -1550,6 +1620,9 @@ All CSS custom properties with their default values:
   /* Container */
   --rs-container-offset-x: 24px;
   --rs-container-offset-y: 24px;
+  --rs-container-animation-in-duration: 0.5s;
+  --rs-container-animation-out-duration: 0.4s;
+  --rs-container-animation-easing: cubic-bezier(0.25, 1, 0.5, 1);
   --rs-container-z-index: 10;
 
   /* Video container */
@@ -1563,7 +1636,7 @@ All CSS custom properties with their default values:
   --rs-video-container-border: none;
   --rs-video-container-border-radius: 8px;
   --rs-video-container-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  --rs-video-container-transition: all 0.3s ease-in-out;
+  --rs-video-container-transition: height 0.3s ease-in-out, width 0.3s ease-in-out, border-radius 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   --rs-video-container-overflow: hidden;
 
   /* Video */
@@ -1578,6 +1651,8 @@ All CSS custom properties with their default values:
   --rs-video-loader-size-xxl: 96px;
   --rs-video-loader-fill: white;
   --rs-video-loader-animation: 0.75s infinite linear;
+  --rs-video-loader-fade-delay: 0.12s;
+  --rs-video-loader-fade-duration: 0.18s;
 
   /* Video progress */
   --rs-video-progress-track-color: rgba(255, 255, 255, 0.2);
@@ -1587,14 +1662,14 @@ All CSS custom properties with their default values:
 
   /* Video controls */
   --rs-video-controls-drop-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
-  --rs-video-controls-transition: all 0.3s ease;
-  --rs-video-controls-transform: scale(1.1);
+  --rs-video-controls-transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  --rs-video-controls-scale: 1.1;
   --rs-video-controls-z-index: 20;
 
   /* Video volume */
   --rs-video-volume-drop-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
-  --rs-video-volume-transition: all 0.3s ease;
-  --rs-video-volume-transform: scale(1.1);
+  --rs-video-volume-transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  --rs-video-volume-scale: 1.1;
   --rs-video-volume-z-index: 20;
 
   /* Button (shared) */
@@ -1627,7 +1702,7 @@ All CSS custom properties with their default values:
   --rs-button-background-hover: rgb(25, 25, 25);
   --rs-button-border: none;
   --rs-button-border-radius: 4px;
-  --rs-button-transition: all 0.3s ease;
+  --rs-button-transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   /* Close button */
   --rs-close-button-size-xs: 18px;
@@ -1641,7 +1716,7 @@ All CSS custom properties with their default values:
   --rs-close-button-background-hover: color-mix(in srgb, rgb(0, 0, 0) 80%, transparent);
   --rs-close-button-background-pressed: color-mix(in srgb, rgb(0, 0, 0) 60%, transparent);
   --rs-close-button-border-radius: 100%;
-  --rs-close-button-transition: all 0.3s ease;
+  --rs-close-button-transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease, width 0.3s ease-in-out, height 0.3s ease-in-out;
   --rs-close-button-z-index: 20;
   --rs-close-button-icon-size-xs: 14px;
   --rs-close-button-icon-size-sm: 16px;
@@ -1656,7 +1731,7 @@ All CSS custom properties with their default values:
   --rs-cta-button-background-hover: color-mix(in srgb, rgb(0, 0, 0) 80%, transparent);
   --rs-cta-button-background-pressed: color-mix(in srgb, rgb(0, 0, 0) 60%, transparent);
   --rs-cta-button-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  --rs-cta-button-transition: all 0.3s ease;
+  --rs-cta-button-transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   --rs-cta-button-z-index: 20;
 
   /* Icons */

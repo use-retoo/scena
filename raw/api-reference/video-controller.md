@@ -345,6 +345,24 @@ The controller also exposes reactive state properties from `ScenaVideoData`. The
   <tr>
     <td>
       <code>
+        isReady
+      </code>
+    </td>
+    
+    <td>
+      <code>
+        boolean
+      </code>
+    </td>
+    
+    <td>
+      Whether the video has enough data to display its first frame (or settled on error)
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <code>
         isBuffering
       </code>
     </td>

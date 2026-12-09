@@ -2,7 +2,7 @@
 
 > Size of each distribution format and tree-shaking capabilities.
 
-The production bundle (minified JS + CSS) weighs **~35 KB gzipped**. Scena has no runtime dependencies and loads nothing beyond the video source you provide.
+The production bundle (minified JS + CSS) weighs **~40 KB gzipped**. Scena has no runtime dependencies and loads nothing beyond the video source you provide.
 
 ## Distribution files
 
@@ -42,11 +42,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      119.40 KB
+      131.72 KB
     </td>
     
     <td>
-      32.54 KB
+      36.78 KB
     </td>
   </tr>
   
@@ -62,11 +62,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      123.81 KB
+      136.58 KB
     </td>
     
     <td>
-      32.81 KB
+      37.17 KB
     </td>
   </tr>
   
@@ -82,11 +82,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      119.71 KB
+      132.03 KB
     </td>
     
     <td>
-      32.58 KB
+      36.82 KB
     </td>
   </tr>
   
@@ -102,11 +102,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      263.10 KB
+      325.65 KB
     </td>
     
     <td>
-      60.02 KB
+      76.91 KB
     </td>
   </tr>
   
@@ -122,11 +122,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      272.55 KB
+      336.39 KB
     </td>
     
     <td>
-      60.65 KB
+      77.83 KB
     </td>
   </tr>
   
@@ -142,11 +142,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      264.20 KB
+      326.75 KB
     </td>
     
     <td>
-      60.16 KB
+      77.05 KB
     </td>
   </tr>
   
@@ -162,11 +162,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      18.33 KB
+      20.43 KB
     </td>
     
     <td>
-      2.87 KB
+      3.19 KB
     </td>
   </tr>
   
@@ -182,11 +182,11 @@ Each module format ships in two variants: a minified production build and an unm
     </td>
     
     <td>
-      20.69 KB
+      23.10 KB
     </td>
     
     <td>
-      3.01 KB
+      3.35 KB
     </td>
   </tr>
 </tbody>

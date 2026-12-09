@@ -104,7 +104,7 @@ The `visibility` config controls whether the widget starts hidden and how it tra
 
 ## Show on ready
 
-The default behavior — the widget mounts hidden and appears once the video is ready to play:
+The default behavior — the widget stays hidden until the first video frame is decoded (`loadeddata` / `canplay`, or metadata when `autoplay: false`), then animates in smoothly without flashing an empty container. If the video fails to load, the widget still settles as ready so it is never stuck invisible:
 
 <scena-container>
 <scena-component :config="{"video":{"src":"/examples/example-cat.mp4","autoplay":false},"size":"md","shape":"circle","container":{"position":"absolute","placement":"middle-center"},"ctaButton":false,"closeButton":false,"visibility":{"isShownOnReady":true,"isAnimated":true}}">
@@ -169,6 +169,8 @@ await scena.mount({
 ```
 
 Unmounting also skips the hide transition and removes the widget immediately.
+
+When the user's system enables `prefers-reduced-motion: reduce`, enter/exit animations and the unmount animation delay are skipped automatically even if `isAnimated` is `true`. You can customize animation timing with `--rs-container-animation-in-duration`, `--rs-container-animation-out-duration`, and `--rs-container-animation-easing`.
 
 ## Runtime API
 

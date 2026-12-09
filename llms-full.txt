@@ -90,7 +90,7 @@ See the **Basic Setup** example to explore the full config in practice — an in
 
 ## Bundle size
 
-The production bundle weighs under **35 KB gzipped** (JS + CSS combined). Zero runtime dependencies — nothing is loaded beyond the video source you provide.
+The production bundle weighs around **40 KB gzipped** (JS + CSS combined). Zero runtime dependencies — nothing is loaded beyond the video source you provide.
 
 ::callout
 ---
@@ -1355,28 +1355,31 @@ Visual appearance is fully customizable through CSS custom properties defined on
 
 ## Container
 
-| Variable                  | Default |
-| ------------------------- | ------- |
-| `--rs-container-offset-x` | `24px`  |
-| `--rs-container-offset-y` | `24px`  |
-| `--rs-container-z-index`  | `10`    |
+| Variable                                | Default                         |
+| --------------------------------------- | ------------------------------- |
+| `--rs-container-offset-x`               | `24px`                          |
+| `--rs-container-offset-y`               | `24px`                          |
+| `--rs-container-animation-in-duration`  | `0.5s`                          |
+| `--rs-container-animation-out-duration` | `0.4s`                          |
+| `--rs-container-animation-easing`       | `cubic-bezier(0.25, 1, 0.5, 1)` |
+| `--rs-container-z-index`                | `10`                            |
 
 ## Video container
 
-| Variable                             | Default                       |
-| ------------------------------------ | ----------------------------- |
-| `--rs-video-container-size-xs`       | `156px`                       |
-| `--rs-video-container-size-sm`       | `192px`                       |
-| `--rs-video-container-size-md`       | `352px`                       |
-| `--rs-video-container-size-lg`       | `448px`                       |
-| `--rs-video-container-size-xl`       | `544px`                       |
-| `--rs-video-container-size-xxl`      | `640px`                       |
-| `--rs-video-container-background`    | `white`                       |
-| `--rs-video-container-border`        | `none`                        |
-| `--rs-video-container-border-radius` | `8px`                         |
-| `--rs-video-container-shadow`        | `0 0 20px rgba(0, 0, 0, 0.2)` |
-| `--rs-video-container-transition`    | `all 0.3s ease-in-out`        |
-| `--rs-video-container-overflow`      | `hidden`                      |
+| Variable                             | Default                                                                                                        |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `--rs-video-container-size-xs`       | `156px`                                                                                                        |
+| `--rs-video-container-size-sm`       | `192px`                                                                                                        |
+| `--rs-video-container-size-md`       | `352px`                                                                                                        |
+| `--rs-video-container-size-lg`       | `448px`                                                                                                        |
+| `--rs-video-container-size-xl`       | `544px`                                                                                                        |
+| `--rs-video-container-size-xxl`      | `640px`                                                                                                        |
+| `--rs-video-container-background`    | `white`                                                                                                        |
+| `--rs-video-container-border`        | `none`                                                                                                         |
+| `--rs-video-container-border-radius` | `8px`                                                                                                          |
+| `--rs-video-container-shadow`        | `0 0 20px rgba(0, 0, 0, 0.2)`                                                                                  |
+| `--rs-video-container-transition`    | `height 0.3s ease-in-out, width 0.3s ease-in-out, border-radius 0.3s ease-in-out, box-shadow 0.3s ease-in-out` |
+| `--rs-video-container-overflow`      | `hidden`                                                                                                       |
 
 ## Video
 
@@ -1386,16 +1389,18 @@ Visual appearance is fully customizable through CSS custom properties defined on
 
 ## Video loader
 
-| Variable                      | Default                 |
-| ----------------------------- | ----------------------- |
-| `--rs-video-loader-size-xs`   | `24px`                  |
-| `--rs-video-loader-size-sm`   | `32px`                  |
-| `--rs-video-loader-size-md`   | `48px`                  |
-| `--rs-video-loader-size-lg`   | `64px`                  |
-| `--rs-video-loader-size-xl`   | `80px`                  |
-| `--rs-video-loader-size-xxl`  | `96px`                  |
-| `--rs-video-loader-fill`      | `white`                 |
-| `--rs-video-loader-animation` | `0.75s infinite linear` |
+| Variable                          | Default                 |
+| --------------------------------- | ----------------------- |
+| `--rs-video-loader-size-xs`       | `24px`                  |
+| `--rs-video-loader-size-sm`       | `32px`                  |
+| `--rs-video-loader-size-md`       | `48px`                  |
+| `--rs-video-loader-size-lg`       | `64px`                  |
+| `--rs-video-loader-size-xl`       | `80px`                  |
+| `--rs-video-loader-size-xxl`      | `96px`                  |
+| `--rs-video-loader-fill`          | `white`                 |
+| `--rs-video-loader-animation`     | `0.75s infinite linear` |
+| `--rs-video-loader-fade-delay`    | `0.12s`                 |
+| `--rs-video-loader-fade-duration` | `0.18s`                 |
 
 ## Video progress
 
@@ -1408,88 +1413,88 @@ Visual appearance is fully customizable through CSS custom properties defined on
 
 ## Video controls
 
-| Variable                          | Default                                    |
-| --------------------------------- | ------------------------------------------ |
-| `--rs-video-controls-drop-shadow` | `drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))` |
-| `--rs-video-controls-transition`  | `all 0.3s ease`                            |
-| `--rs-video-controls-transform`   | `scale(1.1)`                               |
-| `--rs-video-controls-z-index`     | `20`                                       |
+| Variable                          | Default                                                        |
+| --------------------------------- | -------------------------------------------------------------- |
+| `--rs-video-controls-drop-shadow` | `drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))`                     |
+| `--rs-video-controls-transition`  | `opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease` |
+| `--rs-video-controls-scale`       | `1.1`                                                          |
+| `--rs-video-controls-z-index`     | `20`                                                           |
 
 ## Video volume
 
-| Variable                        | Default                                    |
-| ------------------------------- | ------------------------------------------ |
-| `--rs-video-volume-drop-shadow` | `drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))` |
-| `--rs-video-volume-transition`  | `all 0.3s ease`                            |
-| `--rs-video-volume-transform`   | `scale(1.1)`                               |
-| `--rs-video-volume-z-index`     | `20`                                       |
+| Variable                        | Default                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| `--rs-video-volume-drop-shadow` | `drop-shadow(0 0 10px rgba(0, 0, 0, 0.5))`                     |
+| `--rs-video-volume-transition`  | `opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease` |
+| `--rs-video-volume-scale`       | `1.1`                                                          |
+| `--rs-video-volume-z-index`     | `20`                                                           |
 
 ## CTA button
 
-| Variable                             | Default                                             |
-| ------------------------------------ | --------------------------------------------------- |
-| `--rs-cta-button-color`              | `rgb(255, 255, 255)`                                |
-| `--rs-cta-button-background`         | `rgb(0, 0, 0)`                                      |
-| `--rs-cta-button-background-hover`   | `color-mix(in srgb, rgb(0, 0, 0) 80%, transparent)` |
-| `--rs-cta-button-background-pressed` | `color-mix(in srgb, rgb(0, 0, 0) 60%, transparent)` |
-| `--rs-cta-button-shadow`             | `0 0 20px rgba(0, 0, 0, 0.2)`                       |
-| `--rs-cta-button-transition`         | `all 0.3s ease`                                     |
-| `--rs-cta-button-z-index`            | `20`                                                |
+| Variable                             | Default                                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `--rs-cta-button-color`              | `rgb(255, 255, 255)`                                                                                        |
+| `--rs-cta-button-background`         | `rgb(0, 0, 0)`                                                                                              |
+| `--rs-cta-button-background-hover`   | `color-mix(in srgb, rgb(0, 0, 0) 80%, transparent)`                                                         |
+| `--rs-cta-button-background-pressed` | `color-mix(in srgb, rgb(0, 0, 0) 60%, transparent)`                                                         |
+| `--rs-cta-button-shadow`             | `0 0 20px rgba(0, 0, 0, 0.2)`                                                                               |
+| `--rs-cta-button-transition`         | `background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease` |
+| `--rs-cta-button-z-index`            | `20`                                                                                                        |
 
 ## Close button
 
-| Variable                               | Default                                             |
-| -------------------------------------- | --------------------------------------------------- |
-| `--rs-close-button-color`              | `rgb(255, 255, 255)`                                |
-| `--rs-close-button-background`         | `rgb(0, 0, 0)`                                      |
-| `--rs-close-button-background-hover`   | `color-mix(in srgb, rgb(0, 0, 0) 80%, transparent)` |
-| `--rs-close-button-background-pressed` | `color-mix(in srgb, rgb(0, 0, 0) 60%, transparent)` |
-| `--rs-close-button-border-radius`      | `100%`                                              |
-| `--rs-close-button-transition`         | `all 0.3s ease`                                     |
-| `--rs-close-button-z-index`            | `20`                                                |
-| `--rs-close-button-icon-size-xs`       | `14px`                                              |
-| `--rs-close-button-icon-size-sm`       | `16px`                                              |
-| `--rs-close-button-icon-size-md`       | `18px`                                              |
-| `--rs-close-button-icon-size-lg`       | `20px`                                              |
-| `--rs-close-button-icon-size-xl`       | `22px`                                              |
-| `--rs-close-button-icon-size-xxl`      | `24px`                                              |
+| Variable                               | Default                                                                                                                                |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `--rs-close-button-color`              | `rgb(255, 255, 255)`                                                                                                                   |
+| `--rs-close-button-background`         | `rgb(0, 0, 0)`                                                                                                                         |
+| `--rs-close-button-background-hover`   | `color-mix(in srgb, rgb(0, 0, 0) 80%, transparent)`                                                                                    |
+| `--rs-close-button-background-pressed` | `color-mix(in srgb, rgb(0, 0, 0) 60%, transparent)`                                                                                    |
+| `--rs-close-button-border-radius`      | `100%`                                                                                                                                 |
+| `--rs-close-button-transition`         | `background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease, width 0.3s ease-in-out, height 0.3s ease-in-out` |
+| `--rs-close-button-z-index`            | `20`                                                                                                                                   |
+| `--rs-close-button-icon-size-xs`       | `14px`                                                                                                                                 |
+| `--rs-close-button-icon-size-sm`       | `16px`                                                                                                                                 |
+| `--rs-close-button-icon-size-md`       | `18px`                                                                                                                                 |
+| `--rs-close-button-icon-size-lg`       | `20px`                                                                                                                                 |
+| `--rs-close-button-icon-size-xl`       | `22px`                                                                                                                                 |
+| `--rs-close-button-icon-size-xxl`      | `24px`                                                                                                                                 |
 
 ## Button (shared)
 
 Shared variables for button sizing across all button types.
 
-| Variable                       | Default              |
-| ------------------------------ | -------------------- |
-| `--rs-button-size-xs`          | `32px`               |
-| `--rs-button-size-sm`          | `36px`               |
-| `--rs-button-size-md`          | `44px`               |
-| `--rs-button-size-lg`          | `50px`               |
-| `--rs-button-size-xl`          | `56px`               |
-| `--rs-button-size-xxl`         | `58px`               |
-| `--rs-button-font-size-xs`     | `10px`               |
-| `--rs-button-font-size-sm`     | `12px`               |
-| `--rs-button-font-size-md`     | `13px`               |
-| `--rs-button-font-size-lg`     | `14px`               |
-| `--rs-button-font-size-xl`     | `16px`               |
-| `--rs-button-font-size-xxl`    | `18px`               |
-| `--rs-button-padding-xs`       | `0px 8px`            |
-| `--rs-button-padding-sm`       | `0px 12px`           |
-| `--rs-button-padding-md`       | `0px 18px`           |
-| `--rs-button-padding-lg`       | `0px 24px`           |
-| `--rs-button-padding-xl`       | `0px 32px`           |
-| `--rs-button-padding-xxl`      | `0px 36px`           |
-| `--rs-button-gap-xs`           | `4px`                |
-| `--rs-button-gap-sm`           | `6px`                |
-| `--rs-button-gap-md`           | `8px`                |
-| `--rs-button-gap-lg`           | `10px`               |
-| `--rs-button-gap-xl`           | `12px`               |
-| `--rs-button-gap-xxl`          | `14px`               |
-| `--rs-button-color`            | `rgb(255, 255, 255)` |
-| `--rs-button-background`       | `rgb(0, 0, 0)`       |
-| `--rs-button-background-hover` | `rgb(25, 25, 25)`    |
-| `--rs-button-border`           | `none`               |
-| `--rs-button-border-radius`    | `4px`                |
-| `--rs-button-transition`       | `all 0.3s ease`      |
+| Variable                       | Default                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------- |
+| `--rs-button-size-xs`          | `32px`                                                                                |
+| `--rs-button-size-sm`          | `36px`                                                                                |
+| `--rs-button-size-md`          | `44px`                                                                                |
+| `--rs-button-size-lg`          | `50px`                                                                                |
+| `--rs-button-size-xl`          | `56px`                                                                                |
+| `--rs-button-size-xxl`         | `58px`                                                                                |
+| `--rs-button-font-size-xs`     | `10px`                                                                                |
+| `--rs-button-font-size-sm`     | `12px`                                                                                |
+| `--rs-button-font-size-md`     | `13px`                                                                                |
+| `--rs-button-font-size-lg`     | `14px`                                                                                |
+| `--rs-button-font-size-xl`     | `16px`                                                                                |
+| `--rs-button-font-size-xxl`    | `18px`                                                                                |
+| `--rs-button-padding-xs`       | `0px 8px`                                                                             |
+| `--rs-button-padding-sm`       | `0px 12px`                                                                            |
+| `--rs-button-padding-md`       | `0px 18px`                                                                            |
+| `--rs-button-padding-lg`       | `0px 24px`                                                                            |
+| `--rs-button-padding-xl`       | `0px 32px`                                                                            |
+| `--rs-button-padding-xxl`      | `0px 36px`                                                                            |
+| `--rs-button-gap-xs`           | `4px`                                                                                 |
+| `--rs-button-gap-sm`           | `6px`                                                                                 |
+| `--rs-button-gap-md`           | `8px`                                                                                 |
+| `--rs-button-gap-lg`           | `10px`                                                                                |
+| `--rs-button-gap-xl`           | `12px`                                                                                |
+| `--rs-button-gap-xxl`          | `14px`                                                                                |
+| `--rs-button-color`            | `rgb(255, 255, 255)`                                                                  |
+| `--rs-button-background`       | `rgb(0, 0, 0)`                                                                        |
+| `--rs-button-background-hover` | `rgb(25, 25, 25)`                                                                     |
+| `--rs-button-border`           | `none`                                                                                |
+| `--rs-button-border-radius`    | `4px`                                                                                 |
+| `--rs-button-transition`       | `background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease` |
 
 ## Icons
 
@@ -1515,6 +1520,9 @@ All CSS custom properties with their default values:
   /* Container */
   --rs-container-offset-x: 24px;
   --rs-container-offset-y: 24px;
+  --rs-container-animation-in-duration: 0.5s;
+  --rs-container-animation-out-duration: 0.4s;
+  --rs-container-animation-easing: cubic-bezier(0.25, 1, 0.5, 1);
   --rs-container-z-index: 10;
 
   /* Video container */
@@ -1528,7 +1536,7 @@ All CSS custom properties with their default values:
   --rs-video-container-border: none;
   --rs-video-container-border-radius: 8px;
   --rs-video-container-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  --rs-video-container-transition: all 0.3s ease-in-out;
+  --rs-video-container-transition: height 0.3s ease-in-out, width 0.3s ease-in-out, border-radius 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   --rs-video-container-overflow: hidden;
 
   /* Video */
@@ -1543,6 +1551,8 @@ All CSS custom properties with their default values:
   --rs-video-loader-size-xxl: 96px;
   --rs-video-loader-fill: white;
   --rs-video-loader-animation: 0.75s infinite linear;
+  --rs-video-loader-fade-delay: 0.12s;
+  --rs-video-loader-fade-duration: 0.18s;
 
   /* Video progress */
   --rs-video-progress-track-color: rgba(255, 255, 255, 0.2);
@@ -1552,14 +1562,14 @@ All CSS custom properties with their default values:
 
   /* Video controls */
   --rs-video-controls-drop-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
-  --rs-video-controls-transition: all 0.3s ease;
-  --rs-video-controls-transform: scale(1.1);
+  --rs-video-controls-transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  --rs-video-controls-scale: 1.1;
   --rs-video-controls-z-index: 20;
 
   /* Video volume */
   --rs-video-volume-drop-shadow: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
-  --rs-video-volume-transition: all 0.3s ease;
-  --rs-video-volume-transform: scale(1.1);
+  --rs-video-volume-transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  --rs-video-volume-scale: 1.1;
   --rs-video-volume-z-index: 20;
 
   /* Button (shared) */
@@ -1592,7 +1602,7 @@ All CSS custom properties with their default values:
   --rs-button-background-hover: rgb(25, 25, 25);
   --rs-button-border: none;
   --rs-button-border-radius: 4px;
-  --rs-button-transition: all 0.3s ease;
+  --rs-button-transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 
   /* Close button */
   --rs-close-button-size-xs: 18px;
@@ -1606,7 +1616,7 @@ All CSS custom properties with their default values:
   --rs-close-button-background-hover: color-mix(in srgb, rgb(0, 0, 0) 80%, transparent);
   --rs-close-button-background-pressed: color-mix(in srgb, rgb(0, 0, 0) 60%, transparent);
   --rs-close-button-border-radius: 100%;
-  --rs-close-button-transition: all 0.3s ease;
+  --rs-close-button-transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, opacity 0.2s ease, width 0.3s ease-in-out, height 0.3s ease-in-out;
   --rs-close-button-z-index: 20;
   --rs-close-button-icon-size-xs: 14px;
   --rs-close-button-icon-size-sm: 16px;
@@ -1621,7 +1631,7 @@ All CSS custom properties with their default values:
   --rs-cta-button-background-hover: color-mix(in srgb, rgb(0, 0, 0) 80%, transparent);
   --rs-cta-button-background-pressed: color-mix(in srgb, rgb(0, 0, 0) 60%, transparent);
   --rs-cta-button-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-  --rs-cta-button-transition: all 0.3s ease;
+  --rs-cta-button-transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   --rs-cta-button-z-index: 20;
 
   /* Icons */
@@ -2153,7 +2163,7 @@ interface ScenaVideoControlsProps {
 
 # Video Loader
 
-Video loader displays a spinner while the video is buffering or loading. It appears automatically when the video enters a waiting state and disappears once playback resumes — no manual control needed. Pass `false` to remove it if you prefer no loading indicator.
+Video loader displays a spinner while the video is buffering or loading. It appears automatically when the video enters a waiting state and disappears once playback resumes — no manual control needed. The overlay uses `pointer-events: none` so it never blocks controls, and fades in after a short `120ms` delay (`--rs-video-loader-fade-delay` / `--rs-video-loader-fade-duration`) to avoid flickering on brief stalls. Pass `false` to remove it if you prefer no loading indicator.
 
 ## Config
 
@@ -2560,7 +2570,7 @@ The `visibility` config controls whether the widget starts hidden and how it tra
 
 ## Show on ready
 
-The default behavior — the widget mounts hidden and appears once the video is ready to play:
+The default behavior — the widget stays hidden until the first video frame is decoded (`loadeddata` / `canplay`, or metadata when `autoplay: false`), then animates in smoothly without flashing an empty container. If the video fails to load, the widget still settles as ready so it is never stuck invisible:
 
 ::scena-container
   :::scena-component
@@ -2664,6 +2674,8 @@ await scena.mount({
 ```
 
 Unmounting also skips the hide transition and removes the widget immediately.
+
+When the user's system enables `prefers-reduced-motion: reduce`, enter/exit animations and the unmount animation delay are skipped automatically even if `isAnimated` is `true`. You can customize animation timing with `--rs-container-animation-in-duration`, `--rs-container-animation-out-duration`, and `--rs-container-animation-easing`.
 
 ## Runtime API
 
@@ -3082,18 +3094,19 @@ controller.stop();
 
 The controller also exposes reactive state properties from `ScenaVideoData`. These update automatically during playback.
 
-| Property      | Type                | Description                              |
-| ------------- | ------------------- | ---------------------------------------- |
-| `state`       | `ScenaVideoState`   | Current playback state                   |
-| `currentTime` | `number`            | Current playback position in seconds     |
-| `duration`    | `number`            | Total video duration in seconds          |
-| `progress`    | `number`            | Playback progress as a fraction (0--1)   |
-| `volume`      | `number`            | Current volume level (0--1)              |
-| `buffer`      | `number`            | Buffered amount as a fraction (0--1)     |
-| `buffered`    | `TimeRanges | null` | Raw `TimeRanges` from the video element  |
-| `isBuffering` | `boolean`           | Whether the video is currently buffering |
-| `isSeeking`   | `boolean`           | Whether a seek operation is in progress  |
-| `isMuted`     | `boolean`           | Whether the video is muted               |
+| Property      | Type                | Description                                                                        |
+| ------------- | ------------------- | ---------------------------------------------------------------------------------- |
+| `state`       | `ScenaVideoState`   | Current playback state                                                             |
+| `currentTime` | `number`            | Current playback position in seconds                                               |
+| `duration`    | `number`            | Total video duration in seconds                                                    |
+| `progress`    | `number`            | Playback progress as a fraction (0--1)                                             |
+| `volume`      | `number`            | Current volume level (0--1)                                                        |
+| `buffer`      | `number`            | Buffered amount as a fraction (0--1)                                               |
+| `buffered`    | `TimeRanges | null` | Raw `TimeRanges` from the video element                                            |
+| `isReady`     | `boolean`           | Whether the video has enough data to display its first frame (or settled on error) |
+| `isBuffering` | `boolean`           | Whether the video is currently buffering                                           |
+| `isSeeking`   | `boolean`           | Whether a seek operation is in progress                                            |
+| `isMuted`     | `boolean`           | Whether the video is muted                                                         |
 
 ```ts
 console.log(controller.currentTime); 
@@ -4789,7 +4802,7 @@ For SSR or prerendering scenarios, Scena requires Node.js 16.0 or later. The Com
 
 # Bundle Size
 
-The production bundle (minified JS + CSS) weighs **\~35 KB gzipped**. Scena has no runtime dependencies and loads nothing beyond the video source you provide.
+The production bundle (minified JS + CSS) weighs **\~40 KB gzipped**. Scena has no runtime dependencies and loads nothing beyond the video source you provide.
 
 ## Distribution files
 
@@ -4797,14 +4810,14 @@ Each module format ships in two variants: a minified production build and an unm
 
 | File               | Format    | Raw       | Gzip     |
 | ------------------ | --------- | --------- | -------- |
-| `scena.min.es.js`  | ES Module | 119.40 KB | 32.54 KB |
-| `scena.min.umd.js` | UMD       | 123.81 KB | 32.81 KB |
-| `scena.min.cjs.js` | CommonJS  | 119.71 KB | 32.58 KB |
-| `scena.es.js`      | ES Module | 263.10 KB | 60.02 KB |
-| `scena.umd.js`     | UMD       | 272.55 KB | 60.65 KB |
-| `scena.cjs.js`     | CommonJS  | 264.20 KB | 60.16 KB |
-| `scena.min.css`    | CSS       | 18.33 KB  | 2.87 KB  |
-| `scena.css`        | CSS       | 20.69 KB  | 3.01 KB  |
+| `scena.min.es.js`  | ES Module | 131.72 KB | 36.78 KB |
+| `scena.min.umd.js` | UMD       | 136.58 KB | 37.17 KB |
+| `scena.min.cjs.js` | CommonJS  | 132.03 KB | 36.82 KB |
+| `scena.es.js`      | ES Module | 325.65 KB | 76.91 KB |
+| `scena.umd.js`     | UMD       | 336.39 KB | 77.83 KB |
+| `scena.cjs.js`     | CommonJS  | 326.75 KB | 77.05 KB |
+| `scena.min.css`    | CSS       | 20.43 KB  | 3.19 KB  |
+| `scena.css`        | CSS       | 23.10 KB  | 3.35 KB  |
 
 
 # TypeScript
