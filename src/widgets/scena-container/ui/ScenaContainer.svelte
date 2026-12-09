@@ -2,6 +2,8 @@
 	import { ComponentPlacement, ComponentPosition } from '@/shared/enums';
 	import { formatComponentStyles } from '@/shared/utils';
 
+	import { CUSTOM_PLACEMENTS } from '../model/constants';
+
 	import type {
 		ScenaContainerElements,
 		ScenaContainerProps,
@@ -19,9 +21,7 @@
 
 	let rootElement: HTMLDivElement | null = $state(null);
 
-	const customPlacements = [ComponentPosition.ABSOLUTE, ComponentPosition.FIXED];
-
-	const isCustomPlacement = $derived(customPlacements.includes(position));
+	const isCustomPlacement = $derived(CUSTOM_PLACEMENTS.includes(position));
 
 	const rootClasses = $derived([
 		'rs-container',

@@ -4,6 +4,8 @@
 	import { ScenaProgressLine, ScenaProgressCircle } from '@/shared/ui/scena-progress';
 	import { formatTime } from '@/shared/utils';
 
+	import { CIRCLE_SHAPES, LINEAR_SHAPES } from '../model/constants';
+
 	import type { ScenaVideoProgressElements, ScenaVideoProgressProps } from '../model';
 
 	let {
@@ -18,19 +20,15 @@
 		aria
 	}: Partial<ScenaVideoProgressProps> = $props();
 
-	let rootElement: ScenaProgressLine | ScenaProgressCircle | null = $state(null);
-
 	const scenaVideoContext = getScenaVideoContext();
+
+	let rootElement: ScenaProgressLine | ScenaProgressCircle | null = $state(null);
 
 	let previousState = $state<ScenaVideoState | null>(null);
 
-	const linearShapes = [ComponentShape.PORTRAIT, ComponentShape.LANDSCAPE, ComponentShape.SQUARE];
+	const isLine = $derived(LINEAR_SHAPES.includes(shape));
 
-	const circleShapes = [ComponentShape.CIRCLE];
-
-	const isLine = $derived(linearShapes.includes(shape));
-
-	const isCircle = $derived(circleShapes.includes(shape));
+	const isCircle = $derived(CIRCLE_SHAPES.includes(shape));
 
 	const currentValueText = $derived(formatTime(scenaVideoContext.currentTime));
 
