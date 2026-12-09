@@ -8,7 +8,7 @@
  */
 
 import { nodeResolve } from '@rollup/plugin-node-resolve';
-import dts from 'rollup-plugin-dts';
+import { dts } from 'rollup-plugin-dts';
 
 /**
  * @type {import('rollup').RollupOptions}

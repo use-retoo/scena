@@ -4,7 +4,7 @@ import { includeIgnoreFile } from '@eslint/compat';
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
-import importPlugin from 'eslint-plugin-import';
+import { flatConfigs } from 'eslint-plugin-import-x';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import { configs, parser } from 'typescript-eslint';
@@ -19,8 +19,8 @@ export default defineConfig(
 	...configs.recommended,
 	...svelte.configs.recommended,
 
-	importPlugin.flatConfigs.recommended,
-	importPlugin.flatConfigs.typescript,
+	flatConfigs.recommended,
+	flatConfigs.typescript,
 
 	prettier,
 	...svelte.configs.prettier,
@@ -28,19 +28,19 @@ export default defineConfig(
 		languageOptions: { globals: { ...globals.browser, ...globals.node } },
 
 		settings: {
-			'import/resolver': {
+			'import-x/resolver': {
 				typescript: {
 					project: ['./tsconfig.app.json']
 				},
 				node: true
 			},
-			'import/ignore': ['svelte', '@sveltejs/.*']
+			'import-x/ignore': ['svelte', '@sveltejs/.*']
 		},
 
 		rules: {
 			'no-undef': 'off',
 
-			'import/order': [
+			'import-x/order': [
 				'error',
 				{
 					'newlines-between': 'always',

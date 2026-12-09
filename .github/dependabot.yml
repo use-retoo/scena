@@ -7,8 +7,6 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     ignore:
-      - dependency-name: 'eslint'
-        versions: ['10.x']
       - dependency-name: 'typescript'
         versions: ['7.x']
     groups:
